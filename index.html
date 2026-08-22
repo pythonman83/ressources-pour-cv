@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Toutes les ressources et plateformes en ligne, dans l'ordre, pour construire en autonomie le CV professionnel TSSR à l'identique : éditeur, Bootstrap, Google Fonts, Lucide, contraste, images, accessibilité RGAA, validation W3C, hébergement et export PDF. Centre de formation MODE 83, Draguignan.">
+  <meta name="author" content="Centre de formation MODE 83 — TSSR">
+  <meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+
+  <title>Ressources en ligne — Construire le CV TSSR pas à pas · MODE 83</title>
+
+  <!-- Anti-scintillement : applique le thème avant le rendu -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('res-theme');
+        if (!t) { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-bs-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700;800&display=swap">
+
+  <style>
+    /* ============ SYSTÈME DE DESIGN — Obsidienne & Or ============ */
+    :root {
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shell: min(1120px, 92vw);
+      --step: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    /* --- Thème CLAIR --- */
+    [data-bs-theme="light"] {
+      --bg: #f7f4ec;
+      --bg-tint: #efe9dc;
+      --surface: #ffffff;
+      --surface-2: #f3eee2;
+      --text: #17181d;
+      --muted: #4b4e57;
+      --line: rgba(122, 92, 20, .22);
+      --accent-ink: #5f4a08;
+      --accent: #9c6f08;
+      --accent-soft: rgba(156, 111, 8, .12);
+      --btn-bg: #6a4f0a;
+      --btn-text: #fdf8ea;
+      --btn-bg-hover: #503b06;
+      --ring: #8a6a12;
+      --shadow: 0 18px 48px -24px rgba(31, 24, 4, .45);
+    }
+
+    /* --- Thème SOMBRE --- */
+    [data-bs-theme="dark"] {
+      --bg: #0c0e13;
+      --bg-tint: #10131b;
+      --surface: #14171f;
+      --surface-2: #1b1f29;
+      --text: #f4f2ea;
+      --muted: #c3c7d0;
+      --line: rgba(230, 184, 76, .18);
+      --accent-ink: #e6b84c;
+      --accent: #e6b84c;
+      --accent-soft: rgba(230, 184, 76, .12);
+      --btn-bg: #e6b84c;
+      --btn-text: #1b1400;
+      --btn-bg-hover: #f0c869;
+      --ring: #f0c869;
+      --shadow: 0 24px 60px -28px rgba(0, 0, 0, .8);
+    }
+
+    /* ============ BASE ============ */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: var(--step);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -.01em; }
+    a { color: var(--accent-ink); text-underline-offset: .2em; }
+    a:hover { color: var(--btn-bg-hover); }
+    strong { color: var(--text); }
+    ::selection { background: var(--accent); color: var(--btn-text); }
+
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+
+    .skip {
+      position: fixed; top: -80px; left: 12px; z-index: 2000;
+      background: var(--btn-bg); color: var(--btn-text);
+      padding: .7rem 1.1rem; border-radius: var(--radius-sm);
+      font-family: var(--font-mono); font-weight: 600; text-decoration: none;
+      transition: top .2s var(--ease);
+    }
+    .skip:focus { top: 12px; color: var(--btn-text); }
+
+    .shell { width: var(--shell); margin-inline: auto; }
+    .eyebrow {
+      font-family: var(--font-mono); font-weight: 600;
+      font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent-ink); display: inline-flex; align-items: center; gap: .55rem;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+    .section { padding-block: clamp(3.5rem, 3rem + 4vw, 6.5rem); }
+    .section-title { font-size: clamp(1.9rem, 1.5rem + 2.2vw, 3rem); font-weight: 800; margin: .6rem 0 0; }
+    .lead-muted { color: var(--muted); max-width: 68ch; }
+
+    /* ============ NAV ============ */
+    .site-nav {
+      position: sticky; top: 0; z-index: 1030;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent-ink); }
+    .nav-link-x {
+      font-family: var(--font-mono); font-size: .82rem; font-weight: 500;
+      letter-spacing: .04em; color: var(--muted); text-decoration: none;
+      padding: .5rem .2rem; position: relative;
+    }
+    .nav-link-x::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: .1rem; height: 2px;
+      background: var(--accent); transition: right .3s var(--ease);
+    }
+    .nav-link-x:hover, .nav-link-x:focus-visible, .nav-link-x[aria-current="true"] { color: var(--text); }
+    .nav-link-x:hover::after, .nav-link-x[aria-current="true"]::after { right: 0; }
+
+    .icon-btn {
+      inline-size: 44px; block-size: 44px; display: inline-grid; place-items: center;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+      transition: border-color .2s var(--ease), transform .2s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .theme-sun { display: none; }
+    [data-bs-theme="dark"] .theme-sun { display: block; }
+    [data-bs-theme="dark"] .theme-moon { display: none; }
+
+    /* ============ BOUTONS ============ */
+    .btn-gold {
+      --bs-btn-focus-box-shadow: none;
+      background: var(--btn-bg); color: var(--btn-text);
+      font-family: var(--font-mono); font-weight: 600; letter-spacing: .02em;
+      border: 0; border-radius: 12px; padding: .8rem 1.35rem;
+      display: inline-flex; align-items: center; gap: .55rem; text-decoration: none;
+      transition: background .2s var(--ease), transform .2s var(--ease);
+    }
+    .btn-gold:hover { background: var(--btn-bg-hover); color: var(--btn-text); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1.35rem;
+      font-family: var(--font-mono); font-weight: 600;
+      display: inline-flex; align-items: center; gap: .55rem; text-decoration: none;
+      transition: border-color .2s var(--ease), transform .2s var(--ease);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+    .btn-gold svg, .btn-ghost svg { width: 18px; height: 18px; }
+
+    /* ============ HERO ============ */
+    .hero { position: relative; padding-block: clamp(3rem, 2rem + 6vw, 6rem); overflow: hidden; }
+    .hero-trace { position: absolute; inset: 0; z-index: 0; color: var(--accent); opacity: .5; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2.4rem, 1.6rem + 5vw, 4.75rem); font-weight: 800; margin: .3rem 0 0; }
+    .hero .role { color: var(--accent-ink); }
+    .hero-sub { font-size: clamp(1.1rem, 1rem + .7vw, 1.4rem); color: var(--muted); font-weight: 700; margin-top: .5rem; }
+    .rotator { display: inline-block; min-height: 1.2em; }
+    .rotator > span { display: inline-block; will-change: opacity, transform; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--font-mono); font-size: .8rem; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent-ink);
+      border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); position: relative; }
+    .dot::after {
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
+      border: 2px solid var(--accent); animation: pulse 2.4s var(--ease) infinite;
+    }
+    @keyframes pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+
+    .quickfacts { display: grid; gap: .75rem; margin-top: 2rem; }
+    .quickfact { display: flex; align-items: flex-start; gap: .75rem; font-family: var(--font-mono); font-size: .9rem; color: var(--muted); }
+    .quickfact svg { width: 18px; height: 18px; color: var(--accent-ink); flex: none; margin-top: .2rem; }
+    .quickfact strong { color: var(--text); font-weight: 700; }
+
+    /* ============ CARTES ============ */
+    .card-x {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: clamp(1.25rem, 1rem + 1.5vw, 1.9rem);
+      height: 100%;
+    }
+    .stat { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem); color: var(--accent-ink); line-height: 1; }
+    .stat-label { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .4rem; }
+
+    .gold-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .gold-list li { display: flex; gap: .6rem; align-items: flex-start; }
+    .gold-list .bullet { color: var(--accent-ink); flex: none; }
+    .gold-list svg { width: 20px; height: 20px; color: var(--accent-ink); flex: none; margin-top: .18rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: .78rem; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; background: var(--surface);
+    }
+
+    /* ============ ÉTAPES / RESSOURCES (spécifique à cette page) ============ */
+    .steps { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+    .res-step {
+      position: relative;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: clamp(1.25rem, 1rem + 1.4vw, 1.9rem);
+      transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .res-step:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+    .res-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.15rem; }
+    .res-num {
+      font-family: var(--font-mono); font-weight: 600; font-size: 1rem; color: var(--accent-ink);
+      background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px;
+      min-width: 46px; height: 46px; display: grid; place-items: center; flex: none;
+    }
+    .res-head h3 { font-size: 1.35rem; font-weight: 700; margin: .1rem 0 .2rem; }
+    .res-head .lead-muted { font-size: .96rem; }
+
+    .res-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+    .res-links a {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem;
+      text-decoration: none; color: var(--text);
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: .7rem .9rem; background: var(--surface-2);
+      transition: border-color .2s var(--ease), transform .2s var(--ease), background .2s var(--ease);
+    }
+    .res-links a:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .res-links a > svg { width: 17px; height: 17px; color: var(--accent-ink); flex: none; }
+    .rl-name { font-weight: 700; }
+    .rl-url { font-family: var(--font-mono); font-size: .8rem; color: var(--accent-ink); word-break: break-all; }
+    .rl-note { color: var(--muted); font-size: .9rem; width: 100%; }
+
+    /* ============ RÉCAP / INDEX DES LIENS ============ */
+    .index-grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 1.25rem; }
+    .index-item {
+      display: flex; align-items: center; gap: .6rem;
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: .55rem .75rem; background: var(--surface); text-decoration: none; color: var(--text);
+      transition: border-color .2s var(--ease);
+    }
+    .index-item:hover { border-color: var(--accent); }
+    .index-item svg { width: 16px; height: 16px; color: var(--accent-ink); flex: none; }
+    .index-item .ii-name { font-weight: 700; font-size: .92rem; }
+    .index-item .ii-url { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); margin-left: auto; word-break: break-all; }
+
+    /* ============ CONTACT / FOOTER ============ */
+    .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 3vw, 3rem); }
+    footer { border-top: 1px solid var(--line); padding-block: 2.5rem; color: var(--muted); }
+    footer .brand { font-size: 1rem; }
+
+    .to-top {
+      position: fixed; right: 18px; bottom: 18px; z-index: 1040;
+      opacity: 0; transform: translateY(12px); pointer-events: none;
+      transition: opacity .25s var(--ease), transform .25s var(--ease);
+    }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ============ IMPRESSION / PDF — document de référence multi-pages ============ */
+    @page { size: A4 portrait; margin: 14mm 15mm; }
+    @media print {
+      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; text-shadow: none !important; }
+      :root, [data-bs-theme="light"], [data-bs-theme="dark"] {
+        --bg: #ffffff; --bg-tint: #ffffff; --surface: #ffffff; --surface-2: #f6f1e4;
+        --text: #14151a; --muted: #33363d; --line: #c9b988; --accent: #8a6708; --accent-ink: #5a4406;
+      }
+      html, body { background: #fff !important; color: var(--text) !important; font-size: 10.5pt !important; line-height: 1.4 !important; overflow: visible !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .skip, .site-nav, #menuMobile, .to-top, .hero-trace, .no-print { display: none !important; }
+      .shell { width: 100% !important; max-width: none !important; margin: 0 !important; }
+      .section { padding-block: 10pt !important; }
+      .hero { padding-block: 0 8pt !important; }
+      .res-step, .card-x, .contact-card, .index-item, .quickfact { break-inside: avoid !important; }
+      h1, h2, h3 { break-after: avoid !important; }
+      a { color: var(--text) !important; text-decoration: none !important; }
+      /* En impression, l'URL exacte reste visible grâce à .rl-url : rien à ajouter */
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-nav">
+    <nav class="shell d-flex align-items-center justify-content-between py-2" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">Ressources <span>en ligne</span></a>
+
+      <ul class="d-none d-lg-flex align-items-center gap-4 list-unstyled m-0">
+        <li><a class="nav-link-x" href="#preparer">Préparer</a></li>
+        <li><a class="nav-link-x" href="#habiller">Habiller</a></li>
+        <li><a class="nav-link-x" href="#publier">Fiabiliser</a></li>
+        <li><a class="nav-link-x" href="#recap">Index</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Activer le mode sombre">
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        </button>
+        <button class="icon-btn d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuMobile"
+                aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="collapse d-lg-none" id="menuMobile">
+      <ul class="shell list-unstyled d-flex flex-column gap-1 pb-3 pt-1 m-0">
+        <li><a class="nav-link-x d-block py-2" href="#preparer">Préparer</a></li>
+        <li><a class="nav-link-x d-block py-2" href="#habiller">Habiller</a></li>
+        <li><a class="nav-link-x d-block py-2" href="#publier">Fiabiliser</a></li>
+        <li><a class="nav-link-x d-block py-2" href="#recap">Index</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="accueil">
+      <svg class="hero-trace" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1" opacity=".35">
+          <path d="M-20 120 H320 l40 40 H720 l40 -40 H1220"/>
+          <path d="M-20 400 H240 l60 -60 H560 l40 40 H1220"/>
+          <path d="M180 -20 V180 l40 40 V520"/>
+          <path d="M980 -20 V150 l-40 40 V520"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="320" cy="120" r="4"/><circle cx="720" cy="120" r="4"/><circle cx="560" cy="340" r="4"/>
+          <circle cx="240" cy="400" r="4"/><circle cx="180" cy="180" r="4"/><circle cx="980" cy="150" r="4"/>
+        </g>
+      </svg>
+
+      <div class="shell hero-inner">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-7">
+            <span class="badge-live reveal"><span class="dot" aria-hidden="true"></span> Boîte à outils · 100 % gratuite</span>
+            <p class="eyebrow reveal mt-3 mb-0">Ressources en ligne · Promotion <script>document.write(new Date().getFullYear())</script></p>
+            <h1 class="reveal">Construire le CV, pas à pas</h1>
+            <p class="hero-sub reveal">
+              Toutes les plateformes,
+              <span class="rotator role" aria-hidden="true"><span id="rotator">dans le bon ordre</span></span><span class="visually-hidden">dans le bon ordre, avec les liens officiels exacts</span>
+            </p>
+            <p class="lead-muted reveal mt-3">
+              Cette page réunit, <strong>dans l'ordre où vous en aurez besoin</strong>, chaque service en ligne
+              nécessaire pour reproduire le CV modèle en autonomie : éditeur de code, framework, polices, icônes,
+              couleurs, images, accessibilité, validation, hébergement et export PDF. <br> Chaque étape donne le lien exact
+              de la plateforme officielle. <br> Suivez-les de haut en bas — chaque outil est gratuit et sans installation lourde.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4 reveal">
+              <a class="btn-gold" href="#preparer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                Commencer l'étape 1
+              </a>
+              <button class="btn-ghost no-print" type="button" id="printBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+                Enregistrer en PDF
+              </button>
+            </div>
+
+            <div class="quickfacts reveal">
+              <p class="quickfact m-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span><strong>12 étapes</strong> ordonnées — suivez-les de la première à la dernière</span></p>
+              <p class="quickfact m-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6-.9M14.5 14.5a2.5 2.5 0 0 1-4.6.9M12 7v10"/></svg><span><strong>Coût : 0 €</strong> — uniquement des outils gratuits ou libres</span></p>
+              <p class="quickfact m-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 8v4l2 2"/></svg><span><strong>Rappel</strong> — respectez la charte « Obsidienne &amp; Or » du CV modèle</span></p>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="row g-3 reveal">
+              <div class="col-6"><div class="card-x"><div class="stat">12</div><div class="stat-label">Étapes</div></div></div>
+              <div class="col-6"><div class="card-x"><div class="stat">0€</div><div class="stat-label">Outils gratuits</div></div></div>
+              <div class="col-6"><div class="card-x"><div class="stat">3</div><div class="stat-label">Polices imposées</div></div></div>
+              <div class="col-6"><div class="card-x"><div class="stat">AA</div><div class="stat-label">Accessibilité visée</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHASE 1 — PRÉPARER ============ -->
+    <section class="section" id="preparer" aria-labelledby="preparer-titre">
+      <div class="shell">
+        <span class="eyebrow reveal">Phase 1 — Préparer le terrain</span>
+        <h2 class="section-title reveal" id="preparer-titre">Poste de travail &amp; socle</h2>
+        <p class="lead-muted reveal mt-2">On installe de quoi écrire du code, on révise les bases, puis on pose la structure avec Bootstrap.</p>
+
+        <div class="steps">
+
+          <!-- Étape 1 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Installer un éditeur de code</h3>
+                <p class="lead-muted m-0">Visual Studio Code est gratuit et complet. L'extension « Live Server » recharge la page à chaque enregistrement.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Visual Studio Code</span><span class="rl-url">code.visualstudio.com</span>
+                <span class="rl-note">Éditeur de code officiel — Windows, macOS, Linux.</span></a></li>
+              <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Extension Live Server</span><span class="rl-url">marketplace.visualstudio.com · ritwickdey.LiveServer</span>
+                <span class="rl-note">Aperçu en direct dans le navigateur pendant que vous codez.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 2 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Réviser les bases HTML &amp; CSS</h3>
+                <p class="lead-muted m-0">La référence francophone de confiance pour toute balise, propriété ou notion que vous croisez dans le CV modèle.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://developer.mozilla.org/fr/docs/Learn_web_development" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">MDN — Apprendre le web</span><span class="rl-url">developer.mozilla.org/fr/docs/Learn_web_development</span>
+                <span class="rl-note">Cours progressif HTML/CSS/JS, idéal pour démarrer.</span></a></li>
+              <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">MDN — Référence HTML</span><span class="rl-url">developer.mozilla.org/fr/docs/Web/HTML</span>
+                <span class="rl-note">Toutes les balises (header, section, article, nav…).</span></a></li>
+              <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">MDN — Référence CSS</span><span class="rl-url">developer.mozilla.org/fr/docs/Web/CSS</span>
+                <span class="rl-note">Variables, flexbox, grid, media queries, print…</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 3 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Poser la structure avec Bootstrap 5.3</h3>
+                <p class="lead-muted m-0">Le CV modèle utilise la grille responsive de Bootstrap. Ajoutez la feuille de style via le CDN, puis servez-vous de la grille et des utilitaires.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Bootstrap 5.3 — Prise en main</span><span class="rl-url">getbootstrap.com/docs/5.3/getting-started/introduction/</span>
+                <span class="rl-note">Balises de départ et lien CDN à copier-coller.</span></a></li>
+              <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Bootstrap — Système de grille</span><span class="rl-url">getbootstrap.com/docs/5.3/layout/grid/</span>
+                <span class="rl-note">row, col-12, col-lg-6… la mise en page responsive.</span></a></li>
+              <li><a href="https://www.jsdelivr.com/package/npm/bootstrap" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">CDN jsDelivr — Bootstrap</span><span class="rl-url">jsdelivr.com/package/npm/bootstrap</span>
+                <span class="rl-note">Liens CSS/JS hébergés (mêmes que le CV modèle).</span></a></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHASE 2 — HABILLER ============ -->
+    <section class="section" id="habiller" style="background:var(--bg-tint)" aria-labelledby="habiller-titre">
+      <div class="shell">
+        <span class="eyebrow reveal">Phase 2 — Habiller le CV</span>
+        <h2 class="section-title reveal" id="habiller-titre">Identité visuelle « Obsidienne &amp; Or »</h2>
+        <p class="lead-muted reveal mt-2">On applique la charte : les trois polices, les icônes, les couleurs (et leur contraste), puis les images des réalisations.</p>
+
+        <div class="steps">
+
+          <!-- Étape 4 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">04</span>
+              <div>
+                <h3>Ajouter les trois polices (Google Fonts)</h3>
+                <p class="lead-muted m-0">Récupérez exactement ces trois familles, puis copiez le lien <code>&lt;link&gt;</code> fourni par Google Fonts dans votre <code>&lt;head&gt;</code>.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://fonts.google.com/specimen/Playfair+Display" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Playfair Display</span><span class="rl-url">fonts.google.com/specimen/Playfair+Display</span>
+                <span class="rl-note">Police des titres (display).</span></a></li>
+              <li><a href="https://fonts.google.com/specimen/Atkinson+Hyperlegible" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Atkinson Hyperlegible</span><span class="rl-url">fonts.google.com/specimen/Atkinson+Hyperlegible</span>
+                <span class="rl-note">Police du corps de texte, conçue pour la lisibilité.</span></a></li>
+              <li><a href="https://fonts.google.com/specimen/JetBrains+Mono" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">JetBrains Mono</span><span class="rl-url">fonts.google.com/specimen/JetBrains+Mono</span>
+                <span class="rl-note">Police monospace des libellés et étiquettes.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 5 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">05</span>
+              <div>
+                <h3>Récupérer les icônes (Lucide)</h3>
+                <p class="lead-muted m-0">Les petites icônes du CV (mail, téléphone, menu, thème…) proviennent de Lucide. <br> Cherchez l'icône, copiez son code SVG et collez-le dans votre page.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://lucide.dev/icons/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Lucide — Bibliothèque d'icônes</span><span class="rl-url">lucide.dev/icons</span>
+                <span class="rl-note">Icônes SVG libres (licence ISC), trait de 2 px, style du CV.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 6 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">06</span>
+              <div>
+                <h3>Vérifier couleurs &amp; contrastes</h3>
+                <p class="lead-muted m-0">La palette est imposée par la charte. <br> Ces outils servent à contrôler la lisibilité (contraste AA/AAA) et à visualiser une palette au besoin.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">WebAIM — Contrast Checker</span><span class="rl-url">webaim.org/resources/contrastchecker</span>
+                <span class="rl-note">Teste un couple texte/fond et donne le verdict WCAG.</span></a></li>
+              <li><a href="https://coolors.co/contrast-checker" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Coolors</span><span class="rl-url">coolors.co</span>
+                <span class="rl-note">Visualiser une palette et vérifier un contraste.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 7 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">07</span>
+              <div>
+                <h3>Trouver &amp; alléger les images</h3>
+                <p class="lead-muted m-0">Pour les captures des réalisations : photos libres de droits, puis compression avant mise en ligne (pour un site rapide). <br> Pensez toujours à l'attribut <code>alt</code>.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://unsplash.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Unsplash</span><span class="rl-url">unsplash.com</span>
+                <span class="rl-note">Photos gratuites et libres d'utilisation.</span></a></li>
+              <li><a href="https://www.pexels.com/fr-fr/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Pexels</span><span class="rl-url">pexels.com/fr-fr</span>
+                <span class="rl-note">Autre banque d'images gratuites.</span></a></li>
+              <li><a href="https://squoosh.app/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Squoosh</span><span class="rl-url">squoosh.app</span>
+                <span class="rl-note">Compresser/convertir une image (WebP) dans le navigateur.</span></a></li>
+              <li><a href="https://tinypng.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">TinyPNG</span><span class="rl-url">tinypng.com</span>
+                <span class="rl-note">Compression PNG/JPEG en un glisser-déposer.</span></a></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHASE 3 — FIABILISER & PUBLIER ============ -->
+    <section class="section" id="publier" aria-labelledby="publier-titre">
+      <div class="shell">
+        <span class="eyebrow reveal">Phase 3 — Fiabiliser &amp; publier</span>
+        <h2 class="section-title reveal" id="publier-titre">Qualité, mise en ligne &amp; PDF</h2>
+        <p class="lead-muted reveal mt-2">On rend le CV accessible, on valide le code, on vérifie compatibilité et performance, puis on met en ligne et on exporte en PDF.</p>
+
+        <div class="steps">
+
+          <!-- Étape 8 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">08</span>
+              <div>
+                <h3>Rendre le CV accessible (RGAA / WCAG)</h3>
+                <p class="lead-muted m-0">Le référentiel officiel français et son guide de l'intégrateur, plus un outil d'audit dans le navigateur pour repérer les erreurs.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">RGAA — Site officiel (DINUM)</span><span class="rl-url">accessibilite.numerique.gouv.fr</span>
+                <span class="rl-note">Le référentiel français d'accessibilité, en accès libre.</span></a></li>
+              <li><a href="https://www.info.gouv.fr/accessibilite/developpement" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Guide de l'intégrateur (RGAA)</span><span class="rl-url">info.gouv.fr/accessibilite/developpement</span>
+                <span class="rl-note">Fiches pratiques HTML/CSS pour un code accessible.</span></a></li>
+              <li><a href="https://wave.webaim.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">WAVE — Audit d'accessibilité</span><span class="rl-url">wave.webaim.org</span>
+                <span class="rl-note">Colle l'URL de ta page et repère les problèmes.</span></a></li>
+              <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">W3C WAI — WCAG</span><span class="rl-url">w3.org/WAI/standards-guidelines/wcag</span>
+                <span class="rl-note">Le standard international dont dérive le RGAA.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 9 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">09</span>
+              <div>
+                <h3>Valider son code (W3C)</h3>
+                <p class="lead-muted m-0">Un code valide, c'est un code robuste. <br> Passez votre HTML puis votre CSS au crible des validateurs officiels du W3C.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">W3C — Validateur HTML</span><span class="rl-url">validator.w3.org</span>
+                <span class="rl-note">Vérifie la validité du balisage HTML.</span></a></li>
+              <li><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">W3C — Validateur CSS</span><span class="rl-url">jigsaw.w3.org/css-validator</span>
+                <span class="rl-note">Vérifie la validité des feuilles de style.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 10 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">10</span>
+              <div>
+                <h3>Tester compatibilité &amp; performance</h3>
+                <p class="lead-muted m-0">Vérifiez qu'une propriété est bien supportée, puis mesurez performance, accessibilité et SEO avec Lighthouse (intégré à Chrome).</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://caniuse.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Can I use</span><span class="rl-url">caniuse.com</span>
+                <span class="rl-note">Compatibilité navigateurs d'une propriété CSS/HTML.</span></a></li>
+              <li><a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Lighthouse (Chrome DevTools)</span><span class="rl-url">developer.chrome.com/docs/lighthouse/overview</span>
+                <span class="rl-note">Audit perf / accessibilité / bonnes pratiques / SEO.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 11 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">11</span>
+              <div>
+                <h3>Mettre le CV en ligne (gratuit)</h3>
+                <p class="lead-muted m-0">Deux hébergements gratuits. GitHub Pages passe par un dépôt Git (bon réflexe pro) ; Netlify Drop publie par simple glisser-déposer du dossier.</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://pages.github.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">GitHub Pages</span><span class="rl-url">pages.github.com</span>
+                <span class="rl-note">Héberge la page depuis un dépôt GitHub.</span></a></li>
+              <li><a href="https://github.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">GitHub</span><span class="rl-url">github.com</span>
+                <span class="rl-note">Créer le compte et le dépôt du projet.</span></a></li>
+              <li><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Netlify Drop</span><span class="rl-url">app.netlify.com/drop</span>
+                <span class="rl-note">Publier en glissant le dossier du site — sans Git.</span></a></li>
+            </ul>
+          </article>
+
+          <!-- Étape 12 -->
+          <article class="res-step reveal">
+            <div class="res-head">
+              <span class="res-num" aria-hidden="true">12</span>
+              <div>
+                <h3>Exporter le CV en PDF</h3>
+                <p class="lead-muted m-0">Aucun outil externe : la feuille de style d'impression du CV fait le travail. <br> Utilisez l'impression du navigateur et choisissez « Enregistrer au format PDF ».</p>
+              </div>
+            </div>
+            <ul class="res-links">
+              <li><a href="https://support.google.com/chrome/answer/1069693" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                <span class="rl-name">Imprimer / enregistrer en PDF (aide navigateur)</span><span class="rl-url">support.google.com/chrome/answer/1069693</span>
+                <span class="rl-note">Raccourci : Ctrl/Cmd + P, puis destination « PDF ».</span></a></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INDEX / RÉCAP ============ -->
+    <section class="section" id="recap" style="background:var(--bg-tint)" aria-labelledby="recap-titre">
+      <div class="shell">
+        <span class="eyebrow reveal">Aide-mémoire</span>
+        <h2 class="section-title reveal" id="recap-titre">Tous les liens en un coup d'œil</h2>
+        <p class="lead-muted reveal mt-2">L'index complet des plateformes, dans l'ordre des étapes. <br> À garder ouvert pendant que vous construisez.</p>
+
+        <div class="index-grid reveal">
+          <a class="index-item" href="https://code.visualstudio.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">01 · VS Code</span><span class="ii-url">code.visualstudio.com</span></a>
+          <a class="index-item" href="https://developer.mozilla.org/fr/docs/Web/HTML" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">02 · MDN</span><span class="ii-url">developer.mozilla.org/fr</span></a>
+          <a class="index-item" href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">03 · Bootstrap 5.3</span><span class="ii-url">getbootstrap.com</span></a>
+          <a class="index-item" href="https://fonts.google.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">04 · Google Fonts</span><span class="ii-url">fonts.google.com</span></a>
+          <a class="index-item" href="https://lucide.dev/icons/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">05 · Lucide</span><span class="ii-url">lucide.dev/icons</span></a>
+          <a class="index-item" href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">06 · WebAIM Contrast</span><span class="ii-url">webaim.org</span></a>
+          <a class="index-item" href="https://unsplash.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">07 · Unsplash · Squoosh</span><span class="ii-url">unsplash.com · squoosh.app</span></a>
+          <a class="index-item" href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">08 · RGAA · WAVE</span><span class="ii-url">accessibilite.numerique.gouv.fr</span></a>
+          <a class="index-item" href="https://validator.w3.org/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">09 · Validateurs W3C</span><span class="ii-url">validator.w3.org</span></a>
+          <a class="index-item" href="https://caniuse.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">10 · Can I use · Lighthouse</span><span class="ii-url">caniuse.com</span></a>
+          <a class="index-item" href="https://pages.github.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">11 · GitHub Pages · Netlify</span><span class="ii-url">pages.github.com · app.netlify.com/drop</span></a>
+          <a class="index-item" href="https://support.google.com/chrome/answer/1069693" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/></svg><span class="ii-name">12 · Export PDF</span><span class="ii-url">Ctrl/Cmd + P</span></a>
+        </div>
+
+        <div class="contact-card mt-4 reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-8">
+              <p class="eyebrow mb-2">Méthode conseillée</p>
+              <ul class="gold-list">
+                <li><span class="bullet" aria-hidden="true">▹</span> Suivez les étapes dans l'ordre : chaque phase prépare la suivante.</li>
+                <li><span class="bullet" aria-hidden="true">▹</span> Ouvrez chaque lien dans un nouvel onglet et gardez cette page ouverte.</li>
+                <li><span class="bullet" aria-hidden="true">▹</span> Vérifiez le rendu dans les deux thèmes (clair et sombre) à chaque étape.</li>
+                <li><span class="bullet" aria-hidden="true">▹</span> En cas de doute sur une exigence, reportez-vous au cahier des charges du projet.</li>
+              </ul>
+            </div>
+            <div class="col-12 col-lg-4">
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a class="btn-gold" href="#accueil">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+                  Repartir de l'étape 1
+                </a>
+                <button class="btn-ghost no-print" type="button" onclick="window.print()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+                  PDF
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a class="brand" href="#accueil">Ressources <span>en ligne</span></a>
+      <p class="m-0" style="font-family:var(--font-mono);font-size:.82rem">© <script>document.write(new Date().getFullYear())</script> · Boîte à outils CV · TSSR MODE 83 — Draguignan</p>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous" defer></script>
+  <script>
+    (function () {
+      'use strict';
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Thème clair / sombre */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeBtn');
+      function syncThemeBtn() {
+        var dark = root.getAttribute('data-bs-theme') === 'dark';
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
+      }
+      syncThemeBtn();
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-bs-theme', next);
+        try { localStorage.setItem('res-theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      /* Révélations au scroll */
+      var reveals = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+
+      /* Rotation de l'accroche */
+      var rot = document.getElementById('rotator');
+      if (rot && !reduce) {
+        var mots = ['dans le bon ordre', '100 % gratuites', 'liens officiels', 'en autonomie'];
+        var idx = 0;
+        setInterval(function () {
+          rot.style.transition = 'opacity .35s, transform .35s';
+          rot.style.opacity = '0'; rot.style.transform = 'translateY(-6px)';
+          setTimeout(function () {
+            idx = (idx + 1) % mots.length;
+            rot.textContent = mots[idx];
+            rot.style.opacity = '1'; rot.style.transform = 'none';
+          }, 350);
+        }, 3200);
+      }
+
+      /* Nav active + retour haut */
+      var toTop = document.getElementById('toTop');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav .nav-link-x'));
+      var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        var ioNav = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              var id = '#' + e.target.id;
+              navLinks.forEach(function (a) {
+                if (a.getAttribute('href') === id) { a.setAttribute('aria-current', 'true'); }
+                else { a.removeAttribute('aria-current'); }
+              });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(function (s) { ioNav.observe(s); });
+      }
+      addEventListener('scroll', function () {
+        toTop.classList.toggle('show', scrollY > 600);
+      }, { passive: true });
+      toTop.addEventListener('click', function () {
+        scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+
+      /* Bouton impression */
+      var pb = document.getElementById('printBtn');
+      if (pb) { pb.addEventListener('click', function () { window.print(); }); }
+
+      /* Fermer le menu mobile après un clic */
+      document.querySelectorAll('#menuMobile a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var m = document.getElementById('menuMobile');
+          if (m && m.classList.contains('show') && window.bootstrap) {
+            bootstrap.Collapse.getOrCreateInstance(m).hide();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
